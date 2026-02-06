@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ratu Tiara Febriany - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      scroll-behavior: smooth;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .skill-bar {
+      background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
+      border-radius: 9999px;
+      transition: width 1s ease-out;
+    }
+    
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+    
+    @keyframes floating {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.5;
+      animation: blob 8s ease-in-out infinite;
+    }
+    
+    @keyframes blob {
+      0%, 100% { transform: scale(1) translate(0, 0); }
+      33% { transform: scale(1.1) translate(20px, -20px); }
+      66% { transform: scale(0.9) translate(-20px, 20px); }
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #6366f1, #a855f7);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+    }
+    
+    .portfolio-card {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .portfolio-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(99, 102, 241, 0.9) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .portfolio-card:hover::before {
+      opacity: 1;
+    }
+    
+    .portfolio-info {
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+    
+    .portfolio-card:hover .portfolio-info {
+      transform: translateY(0);
+    }
+    
+    .minecraft-pattern {
+      background-image: 
+        linear-gradient(45deg, rgba(99, 102, 241, 0.1) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(168, 85, 247, 0.1) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(236, 72, 153, 0.1) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(99, 102, 241, 0.1) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-['Outfit'] bg-gradient-to-br from-slate-50 via-purple-50 to-pink-50 text-slate-800 overflow-auto"><!-- Background Blobs -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+   <div class="blob w-96 h-96 bg-indigo-300 top-0 left-0"></div>
+   <div class="blob w-80 h-80 bg-purple-300 top-1/3 right-0" style="animation-delay: -2s;"></div>
+   <div class="blob w-72 h-72 bg-pink-300 bottom-0 left-1/4" style="animation-delay: -4s;"></div>
+  </div><!-- Main Content Wrapper -->
+  <div class="relative w-full"><!-- Header / Navigation -->
+   <header class="fixed top-0 left-0 right-0 z-50 glass-card border-b border-white/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 sm:h-20"><!-- Logo --> <a href="#home" class="flex items-center gap-2 sm:gap-3">
+       <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white font-bold text-sm sm:text-lg">
+        RT
+       </div><span id="header-name" class="font-semibold text-base sm:text-lg hidden sm:block">Ratu Tiara</span> </a> <!-- Navigation -->
+      <nav class="hidden md:flex items-center gap-8"><a href="#home" class="nav-link text-slate-600 hover:text-indigo-600 font-medium transition-colors">Home</a> <a href="#about" class="nav-link text-slate-600 hover:text-indigo-600 font-medium transition-colors">About</a> <a href="#portfolio" class="nav-link text-slate-600 hover:text-indigo-600 font-medium transition-colors">Portfolio</a> <a href="#experience" class="nav-link text-slate-600 hover:text-indigo-600 font-medium transition-colors">Experience</a> <a href="#contact" class="nav-link text-slate-600 hover:text-indigo-600 font-medium transition-colors">Contact</a>
+      </nav><!-- Mobile Menu Button --> <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-white/50 transition-colors">
+       <svg class="w-6 h-6 text-slate-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div><!-- Tagline -->
+     <div class="hidden lg:block pb-3">
+      <p id="header-tagline" class="text-sm text-slate-500 italic">Pelajar kreatif — editor video, public speaker, pemain Minecraft aktif.</p>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden glass-card border-t border-white/20">
+     <div class="px-4 py-4 space-y-3"><a href="#home" class="block py-2 text-slate-600 hover:text-indigo-600 font-medium">Home</a> <a href="#about" class="block py-2 text-slate-600 hover:text-indigo-600 font-medium">About</a> <a href="#portfolio" class="block py-2 text-slate-600 hover:text-indigo-600 font-medium">Portfolio</a> <a href="#experience" class="block py-2 text-slate-600 hover:text-indigo-600 font-medium">Experience</a> <a href="#contact" class="block py-2 text-slate-600 hover:text-indigo-600 font-medium">Contact</a>
+     </div>
+    </div>
+   </header><!-- Hero Section -->
+   <section id="home" class="min-h-screen flex items-center pt-24 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto w-full">
+     <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center"><!-- Left Content -->
+      <div class="order-2 lg:order-1 text-center lg:text-left">
+       <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-100 text-indigo-600 text-sm font-medium mb-6"><span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> Available for opportunities
+       </div>
+       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 leading-tight">Hi, Aku<br><span class="gradient-text">Ratu Tiara Febriany</span></h1>
+       <div class="flex flex-wrap justify-center lg:justify-start gap-2 mb-6"><span class="px-3 py-1 rounded-full bg-white/70 text-slate-600 text-sm font-medium border border-white/50">📚 Pelajar</span> <span class="px-3 py-1 rounded-full bg-white/70 text-slate-600 text-sm font-medium border border-white/50">🎬 Editing Video</span> <span class="px-3 py-1 rounded-full bg-white/70 text-slate-600 text-sm font-medium border border-white/50">🎤 Public Speaking</span> <span class="px-3 py-1 rounded-full bg-white/70 text-slate-600 text-sm font-medium border border-white/50">🌍 Fasih B. Inggris</span> <span class="px-3 py-1 rounded-full bg-white/70 text-slate-600 text-sm font-medium border border-white/50">🎮 Minecraft Player</span>
+       </div>
+       <p id="hero-intro" class="text-base sm:text-lg text-slate-600 mb-8 max-w-lg mx-auto lg:mx-0 leading-relaxed">Halo — aku Ratu Tiara, pelajar dari Subang yang suka membaca, menulis, bermain game terutama Minecraft, dan mendengarkan musik. Aku menekuni editing video dan public speaking serta sedang memperbaiki kemampuan bahasa China. Tujuanku adalah diterima di Universitas Pendidikan Indonesia (UPI) dan menjadi pribadi yang berguna bagi orang lain.</p>
+       <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"><a href="#portfolio" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-semibold hover:shadow-lg hover:shadow-purple-500/30 transition-all transform hover:-translate-y-1"> Lihat Portofolio ✨ </a> <a href="#contact" class="px-8 py-4 rounded-2xl glass-card text-slate-700 font-semibold hover:bg-white/80 transition-all transform hover:-translate-y-1 border border-white/50"> Hubungi Saya 💬 </a>
+       </div>
+       <div class="mt-8 pt-8 border-t border-slate-200/50">
+        <p class="text-sm text-slate-500 mb-2">Lahir di</p>
+        <p class="text-slate-700 font-medium">📍 Subang, 20 Februari 2008</p>
+       </div>
+      </div><!-- Right Content - Profile Photo -->
+      <div class="order-1 lg:order-2 flex justify-center">
+       <div class="relative"><!-- Decorative Elements -->
+        <div class="absolute -top-4 -left-4 w-24 h-24 rounded-2xl bg-gradient-to-br from-indigo-400 to-purple-400 opacity-20 floating"></div>
+        <div class="absolute -bottom-4 -right-4 w-32 h-32 rounded-2xl bg-gradient-to-br from-purple-400 to-pink-400 opacity-20 floating" style="animation-delay: -1.5s;"></div><!-- Profile Photo Container -->
+        <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-3xl overflow-hidden glass-card p-3">
+         <div class="w-full h-full rounded-2xl bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 flex items-center justify-center overflow-hidden"><!-- Placeholder Avatar -->
+          <div class="text-center">
+           <div class="w-32 h-32 sm:w-40 sm:h-40 mx-auto rounded-full bg-gradient-to-br from-indigo-400 via-purple-400 to-pink-400 flex items-center justify-center mb-4"><span class="text-5xl sm:text-6xl">👩‍🎓</span>
+           </div>
+           <p class="text-sm text-slate-500">Foto Profil</p>
+          </div>
+         </div>
+        </div><!-- Floating Badges -->
+        <div class="absolute -top-2 -right-2 px-3 py-2 rounded-xl glass-card shadow-lg floating" style="animation-delay: -0.5s;"><span class="text-2xl">🎬</span>
+        </div>
+        <div class="absolute bottom-8 -left-6 px-3 py-2 rounded-xl glass-card shadow-lg floating" style="animation-delay: -1s;"><span class="text-2xl">🎮</span>
+        </div>
+        <div class="absolute top-1/2 -right-8 px-3 py-2 rounded-xl glass-card shadow-lg floating" style="animation-delay: -2s;"><span class="text-2xl">🎤</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-2 rounded-full bg-indigo-100 text-indigo-600 text-sm font-medium mb-4">Tentang Saya</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold gradient-text">About Me</h2>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12"><!-- Profile Info -->
+      <div class="glass-card rounded-3xl p-8 card-hover">
+       <h3 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white text-lg">👤</span> Profil</h3>
+       <p id="about-profile" class="text-slate-600 leading-relaxed mb-6">Nama saya Ratu Tiara Febriany, lahir di Subang pada 20 Februari 2008. Saya seorang pelajar yang gemar membaca, menulis, bermain Minecraft, dan mendengarkan musik. Saya bercita-cita melanjutkan pendidikan ke Universitas Pendidikan Indonesia (UPI) dan ingin menjadi seseorang yang bermanfaat bagi orang lain.</p>
+       <h3 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white text-lg">📖</span> Latar Belakang</h3>
+       <p class="text-slate-600 leading-relaxed">Saya aktif dalam OSIS sejak SMP hingga SMA. Fokus mengembangkan kemampuan editing video, public speaking, dan bahasa (Inggris fasih, Mandarin masih belajar). Saya ingin menggabungkan kreativitas dan komunikasi untuk kontribusi positif di masyarakat.</p>
+      </div><!-- Values -->
+      <div class="glass-card rounded-3xl p-8 card-hover">
+       <h3 class="text-2xl font-bold text-slate-800 mb-8 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-white text-lg">💎</span> Nilai Pribadi</h3>
+       <div class="grid sm:grid-cols-2 gap-4">
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100">
+         <div class="text-3xl mb-2">
+          ✅
+         </div>
+         <h4 class="font-semibold text-slate-800">Bertanggung Jawab</h4>
+         <p class="text-sm text-slate-500 mt-1">Menyelesaikan tugas dengan komitmen</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-100">
+         <div class="text-3xl mb-2">
+          🤝
+         </div>
+         <h4 class="font-semibold text-slate-800">Suka Kerja Tim</h4>
+         <p class="text-sm text-slate-500 mt-1">Kolaborasi untuk hasil terbaik</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-pink-50 to-rose-50 border border-pink-100">
+         <div class="text-3xl mb-2">
+          ⏰
+         </div>
+         <h4 class="font-semibold text-slate-800">Manajemen Waktu</h4>
+         <p class="text-sm text-slate-500 mt-1">Prioritas dan deadline terorganisir</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-rose-50 to-orange-50 border border-rose-100">
+         <div class="text-3xl mb-2">
+          🚀
+         </div>
+         <h4 class="font-semibold text-slate-800">Berani Mencoba</h4>
+         <p class="text-sm text-slate-500 mt-1">Terbuka pada hal-hal baru</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Skills Section -->
+   <section class="py-20 px-4 sm:px-6 lg:px-8 minecraft-pattern">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-2 rounded-full bg-purple-100 text-purple-600 text-sm font-medium mb-4">Kemampuan</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold gradient-text">Skills</h2>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12"><!-- Hard Skills -->
+      <div class="glass-card rounded-3xl p-8 card-hover">
+       <h3 class="text-2xl font-bold text-slate-800 mb-8 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-500 flex items-center justify-center text-white text-lg">💻</span> Hard Skills</h3>
+       <div class="space-y-6">
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-medium text-slate-700">🎬 Editing Video</span> <span class="text-indigo-600 font-semibold">80%</span>
+         </div>
+         <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div class="skill-bar h-full" style="width: 80%;"></div>
+         </div>
+         <p class="text-xs text-slate-500 mt-1">Advanced</p>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-medium text-slate-700">🎤 Public Speaking</span> <span class="text-purple-600 font-semibold">75%</span>
+         </div>
+         <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div class="skill-bar h-full" style="width: 75%;"></div>
+         </div>
+         <p class="text-xs text-slate-500 mt-1">Advanced</p>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-medium text-slate-700">🌍 Bahasa Inggris</span> <span class="text-pink-600 font-semibold">95%</span>
+         </div>
+         <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div class="skill-bar h-full" style="width: 95%;"></div>
+         </div>
+         <p class="text-xs text-slate-500 mt-1">Fasih</p>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-medium text-slate-700">🇨🇳 Bahasa China</span> <span class="text-rose-600 font-semibold">40%</span>
+         </div>
+         <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div class="skill-bar h-full" style="width: 40%;"></div>
+         </div>
+         <p class="text-xs text-slate-500 mt-1">Dasar - Sedang belajar</p>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-medium text-slate-700">🎮 Minecraft / Gaming</span> <span class="text-emerald-600 font-semibold">85%</span>
+         </div>
+         <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div class="skill-bar h-full" style="width: 85%;"></div>
+         </div>
+         <p class="text-xs text-slate-500 mt-1">Kreativitas, teamwork, konten gameplay</p>
+        </div>
+       </div>
+      </div><!-- Soft Skills -->
+      <div class="glass-card rounded-3xl p-8 card-hover">
+       <h3 class="text-2xl font-bold text-slate-800 mb-8 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white text-lg">🧠</span> Soft Skills</h3>
+       <div class="space-y-4">
+        <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-50 to-purple-50 border-l-4 border-indigo-500">
+         <h4 class="font-semibold text-slate-800 flex items-center gap-2"><span>🤝</span> Kerjasama Tim</h4>
+         <p class="text-sm text-slate-600 mt-1">Sangat baik dalam berkolaborasi dan berkomunikasi dengan tim</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-gradient-to-r from-purple-50 to-pink-50 border-l-4 border-purple-500">
+         <h4 class="font-semibold text-slate-800 flex items-center gap-2"><span>⏰</span> Manajemen Waktu</h4>
+         <p class="text-sm text-slate-600 mt-1">Baik dalam mengatur prioritas dan menyelesaikan tugas tepat waktu</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-gradient-to-r from-pink-50 to-rose-50 border-l-4 border-pink-500">
+         <h4 class="font-semibold text-slate-800 flex items-center gap-2"><span>🔄</span> Adaptif</h4>
+         <p class="text-sm text-slate-600 mt-1">Cepat beradaptasi dengan situasi dan lingkungan baru</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-gradient-to-r from-rose-50 to-orange-50 border-l-4 border-rose-500">
+         <h4 class="font-semibold text-slate-800 flex items-center gap-2"><span>💡</span> Berani Mencoba Hal Baru</h4>
+         <p class="text-sm text-slate-600 mt-1">Terbuka untuk belajar dan mengeksplorasi bidang baru</p>
+        </div>
+       </div><!-- Additional Skills -->
+       <div class="mt-8 p-4 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200">
+        <h4 class="font-semibold text-emerald-800 flex items-center gap-2 mb-2"><span>📹</span> Dokumentasi &amp; Konten Acara</h4>
+        <p class="text-sm text-emerald-700">Berpengalaman dalam dokumentasi kegiatan dan pembuatan konten promosi</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Portfolio Section -->
+   <section id="portfolio" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-2 rounded-full bg-pink-100 text-pink-600 text-sm font-medium mb-4">Karya Saya</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold gradient-text">Portfolio</h2>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Portfolio Item 1 -->
+      <div class="portfolio-card glass-card rounded-3xl overflow-hidden card-hover">
+       <div class="aspect-video bg-gradient-to-br from-indigo-200 via-purple-200 to-pink-200 flex items-center justify-center">
+        <div class="text-center"><span class="text-5xl">🎭</span>
+         <p class="text-sm text-slate-600 mt-2">Video Thumbnail</p>
+        </div>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded-full bg-indigo-100 text-indigo-600 text-xs font-medium">Sutradara</span> <span class="px-2 py-1 rounded-full bg-purple-100 text-purple-600 text-xs font-medium">Editor</span>
+        </div>
+        <h4 class="font-bold text-lg text-slate-800 mb-2">Video Highlight Kabaret</h4>
+        <p class="text-sm text-slate-600">Highlight pertunjukan kabaret dengan fokus pengarahan pemain dan editing ritme.</p>
+       </div>
+      </div><!-- Portfolio Item 2 -->
+      <div class="portfolio-card glass-card rounded-3xl overflow-hidden card-hover">
+       <div class="aspect-video bg-gradient-to-br from-purple-200 via-pink-200 to-rose-200 flex items-center justify-center">
+        <div class="text-center"><span class="text-5xl">🎤</span>
+         <p class="text-sm text-slate-600 mt-2">Presentasi</p>
+        </div>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-medium">Pembicara Utama</span>
+        </div>
+        <h4 class="font-bold text-lg text-slate-800 mb-2">Presentasi Debat</h4>
+        <p class="text-sm text-slate-600">Presentasi debat tingkat sekolah — kategori pembicara terbaik.</p>
+       </div>
+      </div><!-- Portfolio Item 3 -->
+      <div class="portfolio-card glass-card rounded-3xl overflow-hidden card-hover">
+       <div class="aspect-video bg-gradient-to-br from-pink-200 via-rose-200 to-orange-200 flex items-center justify-center">
+        <div class="text-center"><span class="text-5xl">📹</span>
+         <p class="text-sm text-slate-600 mt-2">Dokumentasi</p>
+        </div>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded-full bg-rose-100 text-rose-600 text-xs font-medium">Videografer</span> <span class="px-2 py-1 rounded-full bg-orange-100 text-orange-600 text-xs font-medium">Editor</span>
+        </div>
+        <h4 class="font-bold text-lg text-slate-800 mb-2">Dokumentasi Kegiatan OSIS</h4>
+        <p class="text-sm text-slate-600">Dokumentasi kegiatan OSIS dengan subtitle bahasa Inggris.</p>
+       </div>
+      </div><!-- Portfolio Item 4 -->
+      <div class="portfolio-card glass-card rounded-3xl overflow-hidden card-hover">
+       <div class="aspect-video bg-gradient-to-br from-blue-200 via-indigo-200 to-purple-200 flex items-center justify-center">
+        <div class="text-center"><span class="text-5xl">📱</span>
+         <p class="text-sm text-slate-600 mt-2">Konten Digital</p>
+        </div>
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-2 mb-3"><span class="px-2 py-1 rounded-full bg-blue-100 text-blue-600 text-xs font-medium">Editor Video</span> <span class="px-2 py-1 rounded-full bg-indigo-100 text-indigo-600 text-xs font-medium">Desainer</span>
+        </div>
+        <h4 class="font-bold text-lg text-slate-800 mb-2">Konten Promosi OSIS</h4>
+        <p class="text-sm text-slate-600">Poster, teaser video, dan publikasi acara.</p>
+       </div>
+      </div><!-- Portfolio Item 5 - Minecraft -->
+      <div class="portfolio-card glass-card rounded-3xl overflow-hidden card-hover sm:col-span-2 lg:col-span-2">
+       <div class="grid sm:grid-cols-2">
+        <div class="aspect-video sm:aspect-auto bg-gradient-to-br from-emerald-200 via-green-200 to-teal-200 flex items-center justify-center p-8">
+         <div class="text-center"><span class="text-7xl">🎮</span>
+          <p class="text-sm text-slate-600 mt-2">Minecraft World</p>
+         </div>
+        </div>
+        <div class="p-6 flex flex-col justify-center">
+         <div class="flex flex-wrap items-center gap-2 mb-3"><span class="px-2 py-1 rounded-full bg-emerald-100 text-emerald-600 text-xs font-medium">Builder</span> <span class="px-2 py-1 rounded-full bg-green-100 text-green-600 text-xs font-medium">Content Creator</span> <span class="px-2 py-1 rounded-full bg-teal-100 text-teal-600 text-xs font-medium">Teamwork</span>
+         </div>
+         <h4 class="font-bold text-xl text-slate-800 mb-3">Proyek Minecraft</h4>
+         <p class="text-slate-600 mb-4">Showcase dunia Minecraft, build kreatif, teamwork, dan gameplay. Aktif bermain untuk mengembangkan kreativitas dan kemampuan kolaborasi tim.</p>
+         <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-600 text-sm">Creative Building</span> <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-600 text-sm">Survival</span> <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-600 text-sm">Minigames</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Experience Section -->
+   <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 minecraft-pattern">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-2 rounded-full bg-rose-100 text-rose-600 text-sm font-medium mb-4">Pengalaman &amp; Prestasi</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold gradient-text">Experience &amp; Achievements</h2>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-8"><!-- Achievements -->
+      <div class="glass-card rounded-3xl p-8 card-hover">
+       <h3 class="text-2xl font-bold text-slate-800 mb-8 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center text-white text-lg">🏆</span> Prestasi</h3>
+       <div class="space-y-4">
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200">
+         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center text-white text-xl flex-shrink-0">
+          🥇
+         </div>
+         <div>
+          <h4 class="font-semibold text-slate-800">Pembicara Terbaik Lomba Debat</h4>
+          <p class="text-sm text-slate-600">Tingkat Sekolah</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-gradient-to-r from-slate-50 to-gray-50 border border-slate-200">
+         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-slate-400 to-gray-500 flex items-center justify-center text-white text-xl flex-shrink-0">
+          🥈
+         </div>
+         <div>
+          <h4 class="font-semibold text-slate-800">Juara 2 Lomba Kabaret</h4>
+          <p class="text-sm text-slate-600">Sebagai Sutradara</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200">
+         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-500 flex items-center justify-center text-white text-xl flex-shrink-0">
+          🏅
+         </div>
+         <div>
+          <h4 class="font-semibold text-slate-800">Juara Harapan 3 Lomba Desain Batik</h4>
+          <p class="text-sm text-slate-600">Tingkat SMP</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Organization Experience -->
+      <div class="glass-card rounded-3xl p-8 card-hover">
+       <h3 class="text-2xl font-bold text-slate-800 mb-8 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white text-lg">🏛️</span> Pengalaman Organisasi</h3>
+       <div class="space-y-4">
+        <div class="relative pl-8 pb-6 border-l-2 border-indigo-200">
+         <div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-indigo-500"></div>
+         <div class="p-4 rounded-2xl bg-indigo-50">
+          <h4 class="font-semibold text-slate-800">BPH Humas OSIS SMA</h4>
+          <p class="text-sm text-slate-600">Badan Pengurus Harian - Divisi Humas</p>
+         </div>
+        </div>
+        <div class="relative pl-8 pb-6 border-l-2 border-purple-200">
+         <div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-purple-500"></div>
+         <div class="p-4 rounded-2xl bg-purple-50">
+          <h4 class="font-semibold text-slate-800">Sekbid 8 OSIS SMP</h4>
+          <p class="text-sm text-slate-600">Seksi Bidang 8</p>
+         </div>
+        </div>
+        <div class="relative pl-8 pb-6 border-l-2 border-pink-200">
+         <div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-pink-500"></div>
+         <div class="p-4 rounded-2xl bg-pink-50">
+          <h4 class="font-semibold text-slate-800">Ketua Ekstrakurikuler Drumband</h4>
+          <p class="text-sm text-slate-600">Tingkat SMP</p>
+         </div>
+        </div>
+        <div class="relative pl-8 border-l-2 border-rose-200">
+         <div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-rose-500"></div>
+         <div class="p-4 rounded-2xl bg-rose-50">
+          <h4 class="font-semibold text-slate-800">Panitia &amp; Humas Program Kerja OSIS</h4>
+          <p class="text-sm text-slate-600">Berbagai event dan kegiatan</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-2 rounded-full bg-indigo-100 text-indigo-600 text-sm font-medium mb-4">Hubungi Saya</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold gradient-text">Contact</h2>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12"><!-- Contact Info -->
+      <div class="glass-card rounded-3xl p-8 card-hover">
+       <h3 class="text-2xl font-bold text-slate-800 mb-8 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white text-lg">📧</span> Info Kontak</h3>
+       <div class="space-y-4"><a href="https://instagram.com/ratuu_ty" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-200 hover:shadow-lg transition-all">
+         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-purple-500 flex items-center justify-center text-white text-xl">
+          📸
+         </div>
+         <div>
+          <h4 class="font-semibold text-slate-800">Instagram</h4>
+          <p id="contact-instagram" class="text-sm text-slate-600">@ratuu_ty</p>
+         </div></a> <a href="mailto:ratutiarafebriany@email.com" class="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 hover:shadow-lg transition-all">
+         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center text-white text-xl">
+          ✉️
+         </div>
+         <div>
+          <h4 class="font-semibold text-slate-800">Email</h4>
+          <p id="contact-email" class="text-sm text-slate-600">ratutiarafebriany@email.com</p>
+         </div></a> <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 hover:shadow-lg transition-all">
+         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center text-white text-xl">
+          💬
+         </div>
+         <div>
+          <h4 class="font-semibold text-slate-800">WhatsApp</h4>
+          <p class="text-sm text-slate-600">+62 812 3456 7890</p>
+         </div></a>
+        <div class="flex gap-4"><a href="#" class="flex-1 flex items-center justify-center gap-2 p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-200 hover:shadow-lg transition-all"> <span class="text-2xl">💼</span> <span class="font-medium text-slate-700">LinkedIn</span> </a> <a href="#" class="flex-1 flex items-center justify-center gap-2 p-4 rounded-2xl bg-gradient-to-r from-red-50 to-rose-50 border border-red-200 hover:shadow-lg transition-all"> <span class="text-2xl">▶️</span> <span class="font-medium text-slate-700">YouTube</span> </a>
+        </div>
+       </div>
+      </div><!-- Contact Form -->
+      <div class="glass-card rounded-3xl p-8 card-hover">
+       <h3 class="text-2xl font-bold text-slate-800 mb-8 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white text-lg">📝</span> Kirim Pesan</h3>
+       <form id="contact-form" class="space-y-4">
+        <div><label for="name" class="block text-sm font-medium text-slate-700 mb-2">Nama</label> <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white/50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all" placeholder="Masukkan nama Anda">
+        </div>
+        <div><label for="email" class="block text-sm font-medium text-slate-700 mb-2">Email</label> <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white/50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all" placeholder="email@example.com">
+        </div>
+        <div><label for="message" class="block text-sm font-medium text-slate-700 mb-2">Pesan</label> <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white/50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all resize-none" placeholder="Tulis pesan Anda..."></textarea>
+        </div><button type="submit" class="w-full px-8 py-4 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-semibold hover:shadow-lg hover:shadow-purple-500/30 transition-all transform hover:-translate-y-1"> Kirim Pesan ✨ </button>
+        <div id="form-message" class="hidden p-4 rounded-xl text-center"></div>
+       </form>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-12 px-4 sm:px-6 lg:px-8 glass-card border-t border-white/20">
+    <div class="max-w-7xl mx-auto">
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 items-center"><!-- Logo & Info -->
+      <div class="text-center sm:text-left">
+       <div class="flex items-center justify-center sm:justify-start gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white font-bold">
+         RT
+        </div><span class="font-bold text-lg text-slate-800">Ratu Tiara Febriany</span>
+       </div>
+       <p class="text-sm text-slate-600">Pelajar • Calon mahasiswa UPI • Editor video, public speaker, dan pemain Minecraft aktif.</p>
+      </div><!-- Quick Links -->
+      <div class="text-center">
+       <h4 class="font-semibold text-slate-800 mb-4">Quick Links</h4>
+       <div class="flex flex-wrap justify-center gap-4"><a href="#home" class="text-slate-600 hover:text-indigo-600 transition-colors">Home</a> <a href="#about" class="text-slate-600 hover:text-indigo-600 transition-colors">About</a> <a href="#portfolio" class="text-slate-600 hover:text-indigo-600 transition-colors">Portfolio</a> <a href="#contact" class="text-slate-600 hover:text-indigo-600 transition-colors">Contact</a>
+       </div>
+      </div><!-- Social Icons -->
+      <div class="text-center sm:text-right">
+       <h4 class="font-semibold text-slate-800 mb-4">Follow Me</h4>
+       <div class="flex justify-center sm:justify-end gap-3"><a href="https://instagram.com/ratuu_ty" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-purple-500 flex items-center justify-center text-white hover:shadow-lg transition-all"> 📸 </a> <a href="#" class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center text-white hover:shadow-lg transition-all"> 💼 </a> <a href="#" class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500 to-rose-500 flex items-center justify-center text-white hover:shadow-lg transition-all"> ▶️ </a> <a href="#" class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center text-white hover:shadow-lg transition-all"> 💬 </a>
+       </div>
+      </div>
+     </div>
+     <div class="mt-12 pt-8 border-t border-slate-200/50 text-center">
+      <p class="text-slate-600">© Ratu Tiara Febriany — 2026</p>
+      <p class="text-sm text-slate-500 mt-2">Made with 💜 and creativity</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      site_name: 'Ratu Tiara',
+      tagline: 'Pelajar kreatif — editor video, public speaker, pemain Minecraft aktif.',
+      about_intro: 'Halo — aku Ratu Tiara, pelajar dari Subang yang suka membaca, menulis, bermain game terutama Minecraft, dan mendengarkan musik. Aku menekuni editing video dan public speaking serta sedang memperbaiki kemampuan bahasa China. Tujuanku adalah diterima di Universitas Pendidikan Indonesia (UPI) dan menjadi pribadi yang berguna bagi orang lain.',
+      instagram_handle: '@ratuu_ty',
+      email_address: 'ratutiarafebriany@email.com',
+      primary_color: '#6366f1',
+      secondary_color: '#a855f7',
+      accent_color: '#ec4899',
+      text_color: '#1e293b',
+      surface_color: '#ffffff',
+      font_family: 'Outfit',
+      font_size: 16
+    };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          // Update header name
+          const headerName = document.getElementById('header-name');
+          if (headerName) headerName.textContent = config.site_name || defaultConfig.site_name;
+          
+          // Update tagline
+          const tagline = document.getElementById('header-tagline');
+          if (tagline) tagline.textContent = config.tagline || defaultConfig.tagline;
+          
+          // Update hero intro
+          const heroIntro = document.getElementById('hero-intro');
+          if (heroIntro) heroIntro.textContent = config.about_intro || defaultConfig.about_intro;
+          
+          // Update contact info
+          const instagram = document.getElementById('contact-instagram');
+          if (instagram) instagram.textContent = config.instagram_handle || defaultConfig.instagram_handle;
+          
+          const email = document.getElementById('contact-email');
+          if (email) email.textContent = config.email_address || defaultConfig.email_address;
+          
+          // Apply colors
+          const primaryColor = config.primary_color || defaultConfig.primary_color;
+          const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+          const accentColor = config.accent_color || defaultConfig.accent_color;
+          
+          document.documentElement.style.setProperty('--primary', primaryColor);
+          document.documentElement.style.setProperty('--secondary', secondaryColor);
+          document.documentElement.style.setProperty('--accent', accentColor);
+          
+          // Apply font
+          const fontFamily = config.font_family || defaultConfig.font_family;
+          document.body.style.fontFamily = `${fontFamily}, sans-serif`;
+          
+          // Apply font size
+          const fontSize = config.font_size || defaultConfig.font_size;
+          document.documentElement.style.fontSize = `${fontSize}px`;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => window.elementSdk.setConfig({ primary_color: value })
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => window.elementSdk.setConfig({ secondary_color: value })
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => window.elementSdk.setConfig({ accent_color: value })
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => window.elementSdk.setConfig({ text_color: value })
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => window.elementSdk.setConfig({ surface_color: value })
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => window.elementSdk.setConfig({ font_family: value })
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => window.elementSdk.setConfig({ font_size: value })
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['site_name', config.site_name || defaultConfig.site_name],
+          ['tagline', config.tagline || defaultConfig.tagline],
+          ['about_intro', config.about_intro || defaultConfig.about_intro],
+          ['instagram_handle', config.instagram_handle || defaultConfig.instagram_handle],
+          ['email_address', config.email_address || defaultConfig.email_address]
+        ])
+      });
+    }
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      
+      // Close menu when clicking a link
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    // Contact form handling
+    const contactForm = document.getElementById('contact-form');
+    const formMessage = document.getElementById('form-message');
+    
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+        
+        // Show success message
+        formMessage.classList.remove('hidden', 'bg-red-100', 'text-red-700');
+        formMessage.classList.add('bg-green-100', 'text-green-700');
+        formMessage.innerHTML = `
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-xl">✅</span>
+            <span>Terima kasih ${name}! Pesan Anda telah terkirim.</span>
+          </div>
+        `;
+        
+        // Reset form
+        contactForm.reset();
+        
+        // Hide message after 5 seconds
+        setTimeout(() => {
+          formMessage.classList.add('hidden');
+        }, 5000);
+      });
+    }
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Animate skill bars on scroll
+    const observerOptions = {
+      threshold: 0.5,
+      rootMargin: '0px'
+    };
+
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const skillBars = entry.target.querySelectorAll('.skill-bar');
+          skillBars.forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0%';
+            setTimeout(() => {
+              bar.style.width = width;
+            }, 100);
+          });
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.glass-card').forEach(card => {
+      if (card.querySelector('.skill-bar')) {
+        skillObserver.observe(card);
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c9802af04c6fdeb',t:'MTc3MDM1MzI1Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
